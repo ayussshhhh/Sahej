@@ -82,6 +82,15 @@ Each origin (`:8081` vs `:8082`) keeps separate browser SQLite storage. Do not r
 
 ---
 
+## 2026-12-13 — Globe Clipping, Folder Deletion, and Baseline Consolidation
+
+- **Map & UI:** Fixed globe horizon polygon clipping (`d3-geo` 3.1.2) on bundled Natural Earth geometry so hidden coastlines never fill visible ocean. Placed empty notification bells top-right on Home, Plan, Map, and Social only (absent on Profile, Settings, and Chats). Added labelled session-only sample plans (`samplePlans` / `/chat-history`) with relative local dates and a Hide toggle restoring empty states.
+- **Folders & SQLite v3:** Default folder deletion keeps saved links and private notes; an explicit unchecked checkbox opts into atomic permanent deletion of linked records across folders. Added stale-confirmation ID checks in the repository so concurrent folder membership changes block silent deletion.
+- **Security & hygiene baseline:** Confirmed `expo install --check` clean, excluded local SQLite/WAL/SHM/build-cache files in `.gitignore`, and noted 26 moderate `npm audit` entries across 8 transitive tooling advisories (`0` high/critical; left as SDK-managed dependencies).
+- **Web isolation & test surface:** `metro.config.js` requests COOP/COEP headers, though Expo HTML responses on port 8081 omit them (`AGENTS.md`); verify headers before enabling synchronous SQLite or hosted Web delivery.
+
+---
+
 ## 2026-12-12 — Base Library, Folders, Five-Tab Shell, and Offline Capture
 
 - Replaced early boilerplate with the five-option floating pill shell (`Home`, `Plan`, `Map`, `Community`, `Profile`) and Bitcount Grid typography (`Bitcount Grid Double` for page headings, `Bitcount Grid Single` elsewhere).
